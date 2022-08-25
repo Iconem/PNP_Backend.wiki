@@ -1,5 +1,3 @@
-## Bases théoriques
-
 Dans cette section, on commence par présenter le modèle "pinhole-camera" utilisé pour simuler le comportement d'un appareil-photo (caméra). Puis on présentera le problème PnP, basé sur cette modélisation. 
 
 ### Modèle pinhole-camera
