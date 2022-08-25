@@ -2,7 +2,7 @@
 
 Le problème ["Perspective-n-Points"](https://en.wikipedia.org/wiki/Perspective-n-Point) (PnP) consiste, à partir d'une photo, à estimer les caractéristiques et la position de l'appareil de prise de vue. 
 
-Cette estimation se fait à partir de `n` points dont on connaît à la fois les coordonnées réelles (en 3 dimensions) et les coordonnées dans la photo (en 2 dimensions). L'estimation repose sur une modélisation du comportement des appareils photo appelée "pinhole-camera" (on utilisera le terme "appareil photo" ou "caméra" dans ce document). Cette modélisation repose sur la projection en perspective, d'où le nom du problème.
+Cette estimation se fait à partir de *`n` points* dont on connaît à la fois les coordonnées réelles (en 3 dimensions) et les coordonnées dans la photo (en 2 dimensions). L'estimation repose sur une modélisation du comportement des appareils photo appelée "pinhole-camera" (on utilisera le terme "appareil photo" ou "caméra" dans ce document). Cette modélisation repose sur la *projection en perspective*, d'où le nom du problème.
 
 Dans ce document, on commence par présenter le modèle "pinhole-camera". Puis on présentera le problème PnP, basé sur cette modélisation. 
 
