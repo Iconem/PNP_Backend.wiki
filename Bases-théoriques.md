@@ -1,6 +1,6 @@
 Dans cette section, on commence par présenter le modèle "pinhole-camera" utilisé pour simuler le comportement d'un appareil-photo (caméra). Puis on présentera le problème PnP, basé sur cette modélisation. 
 
-### Modèle pinhole-camera
+# Modèle pinhole-camera
 
 Dans ce modèle, on identifie l'ouverture de la caméra à un point unique ("pinhole") et on étudie comment se forme l'image dans le plan focal de la caméra grâce aux lois de l'optique géométrique. Il est à noter que l'image est "inversée" par rapport à l'objet réel.
 
@@ -8,7 +8,7 @@ TODO : img
 
 Dans la suite, ce qui nous intéresse est la manière de passer des coordonnées 3D aux coordonnées 2D, à partir des caractéristiques de l'appareil. Ces équations sont à la base de la résolution du problème PnP.
 
-#### Notations
+## Notations
 
 Dans ce qui suit, on utilise les notations suivantes:
 - $R \in M_{3,3}$ représente la rotation de la caméra dans le repère-monde (matrice de passage $R_{w\rightarrow c}$).
@@ -27,7 +27,7 @@ On pose également que l'image correspond au domaine $y_c \in [-\frac{1}{2}, \fr
 
 ![camera_plane.png](/platform-docs/general/camera_plane.png)
 
-#### Passage 3D -> 2D : projection perspective
+## Passage 3D -> 2D : projection perspective
 
 Dans cette section, on suppose qu'il n'y a pas de distorsion. On cherche à exprimer les coordonnées $P^{2D}$ d'un point sur l'image en fonction de ses coordonnées dans l'espace, $P^{3D}_w$. 
 
@@ -54,14 +54,14 @@ $$
 P^{2D} = \begin{pmatrix} -x^{proj}_c \times w = f \times w \times \frac{x^{3D}_c}{z^{3D}_c} \\\\ -y^{proj}_c \times h = \frac{fw}{h} \times h \times \frac{y^{3D}_c}{z^{3D}_c}\end{pmatrix}
 $$
 
-#### Prise en compte de la distorsion
+## Prise en compte de la distorsion
 
 Nous avons adopté un modèle simplifié dans lequel la distorsion est dûe uniquement à un décalage du centre optique de la caméra. Autrement dit, le centre optique de la caméra a pour coordonnées $(c_x, c_y) \neq (0,0)$, ce qui a pour conséquence de décaler les points de la photo :
 $$P^{proj}_c = \begin{pmatrix}-f \times \frac{x^{3D}_c}{z^{3D}_c} - c_x \\\\ -\frac{fw}{h} \times \frac{y^{3D}_c}{z^{3D}_c} -c_y \end{pmatrix}$$
 puis :
 $$P^{2D} = \begin{pmatrix} fw \times \frac{x^{3D}_c}{z^{3D}_c} + c_xw \\\\ \frac{fw}{h} \times h \times \frac{y^{3D}_c}{z^{3D}_c} + c_yh \end{pmatrix}$$
 
-#### Généralisation : Equation de projection 
+## Généralisation : Equation de projection 
 En généralisant le raisonnement précédent, on peut résumer le lien entre un point $P^{3D}_w$ de l'espace et le point projeté $P^{proj}_c$ :
 
 $$P^{proj}_c =  K \times [I_3 | 0] \times [R | t] \times P^{3D}_w$$
@@ -69,10 +69,10 @@ $$P^{proj}_c =  K \times [I_3 | 0] \times [R | t] \times P^{3D}_w$$
 où $K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1\end{pmatrix}$ est appelée *matrice intrinsèque* de la caméra.
 
 
-###  Problème PnP
+# Problème PnP
 Le problème PnP consiste à estimer les paramètres intrinsèques (matrice $K$) et extrinsèques (position $t$ et rotation $R$) de la caméra, à partir de correspondances $P^{3D}_w$ - $P^{proj}_c$.
 
-#### Nombre de points nécessaires
+## Nombre de points nécessaires
 Dans notre cas, on cherche à déterminer **9 paramètres**  : 
 - la focale $f$ => 1 paramètre
 - le décentrage $(c_x, c_y)$ => 2 paramètres
