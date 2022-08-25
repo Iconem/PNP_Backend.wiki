@@ -94,3 +94,18 @@ ___
 
  $K = \begin{pmatrix}f_x & s & c_x \\\\ 0 & f_y & c_y \\\\ 0 & 0 & 1\end{pmatrix}$ au lieu de  $K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1 \end{pmatrix}$ dans notre cas.
 En effet, nous avons choisi de négliger les déformations des axes car elles sont difficiles à simuler. Ces déformations sont modélisées par le paramètre $s$ ("skew", ou "inclinaison") et par les deux "focales" $f_x$ et $f_y$ (tout se passe comme si l'axe $x$ était vu par un appareil de focale $f_x$ tandis que l'axe $y$ était vu par un appareil de focale $f_y$. Il s'agit d'une vue de l'esprit destinée essentiellement à gérer les photos rectangulaires, un appareil n'ayant bien sûr qu'une seule distance focale).
+
+## Estimation de l'erreur
+
+La résolution nous donne une estimation des matrices $K$ (paramètres intrinsèques), $R$ (orientation de la caméra dans l'espace) et $t$ (position de la caméra dans l'espace). On note $K^*$, $R^*$ et $t^*$ ces estimations.
+
+Pour estimer l'erreur, on re-projette les points 3D ($P^{3D}_w$) dans le plan de la caméra :
+$$P^{proj*}_c = K^* \times [I_3 | 0] \times [R^*| t^*] \times P^{3D}_w$$
+ On obtient ainsi des points correspondant sur la photo  :
+$$P^{2D*} = \begin{pmatrix} P^{proj*}_c.x \times w \\\\ P^{proj*}.y \times h \end{pmatrix}$$
+
+Puis, on compare avec les points 2D donnés par l'utilisateur. On calcule ainsi une erreur par point  :
+$$e_i = \frac{1}{2} \times \left( \frac{| x^{2D*} - x^{2D} |}{w} + \frac{| y^{2D*} - y^{2D} |}{h} \right)$$
+
+ Enfin, on donne une estimation de l'erreur globale :
+ $$E = \frac{1}{n}\sum_{i=1}^n e_i$$
