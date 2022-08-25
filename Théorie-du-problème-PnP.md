@@ -97,14 +97,14 @@ En effet, nous avons choisi de négliger les déformations des axes car elles so
 
 ## Estimation de l'erreur
 
-La résolution nous donne une estimation des matrices $K$ (paramètres intrinsèques), $R$ (orientation de la caméra dans l'espace) et $t$ (position de la caméra dans l'espace). On note $K^*$, $R^*$ et $t^*$ ces estimations.
+La résolution nous donne une estimation des matrices $K$ (paramètres intrinsèques), $R$ (orientation de la caméra dans l'espace) et $t$ (position de la caméra dans l'espace). On note $K^{\*}$, $R^{\*}$ et $t^{\*}$ ces estimations.
 
-Pour estimer l'erreur, on re-projette les points 3D ($P^{3D}_w$) dans le plan de la caméra :
-$$P^{proj*}_c = K^* \times [I_3 | 0] \times [R^*| t^*] \times P^{3D}_w$$
+Pour estimer l'erreur, on re-projette les points 3D initiaux dans le plan de la caméra :
+$$P^{proj*}_c = K^* \times [I_3 | 0] \times [R^{\*}| t^{\*}] \times P^{3D}_w$$
  On obtient ainsi des points correspondant sur la photo  :
 $$P^{2D*} = \begin{pmatrix} P^{proj*}_c.x \times w \\\\ P^{proj*}.y \times h \end{pmatrix}$$
 
-Puis, on compare avec les points 2D donnés par l'utilisateur. On calcule ainsi une erreur par point  :
+Puis, on compare avec les points 2D initiaux. On calcule ainsi une erreur par point  :
 $$e_i = \frac{1}{2} \times \left( \frac{| x^{2D*} - x^{2D} |}{w} + \frac{| y^{2D*} - y^{2D} |}{h} \right)$$
 
  Enfin, on donne une estimation de l'erreur globale :
