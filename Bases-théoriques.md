@@ -89,6 +89,8 @@ où $K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1\e
 
 
 # Problème PnP
+
+## Position du problème
 Le problème PnP consiste à estimer les paramètres intrinsèques (matrice $K$) et extrinsèques (position $t$ et rotation $R$) de la caméra, à partir de $n$ correspondances ( $P^{3D}_i \leftrightarrow P^{proj}_i$ ), telles que : 
 
 $$
