@@ -121,7 +121,8 @@ $$tan(\frac{vFOV}{2}) = \frac{h}{2  f} \Leftrightarrow    vFOV = 2arctan(\frac{h
 ## Nombre de points nécessaires
 La donnée d'une correspondance ( $P^{3D}_w \leftrightarrow P^{2D}$ ) diminue de 2 les degrés de liberté du problème. Puisque nous avons 9 paramètres à évaluer, nous avons besoin d'un **minimum de $\left \lceil{\frac{9}{2}}\right \rceil = 5$ correspondances** (problème P5P). 
 
-*Remarque :* Dans la littérature, on peut lire qu'il ne faut que 3 points (problème P3P). Il s'agit du cas particulier où l'on connaît déjà les paramètres intrinsèques de la caméra. Dans ce cas en effet, on n'a que 6 paramètres à trouver (3 pour la position, 3 pour l'orientation), donc $\frac{6}{2} = 3$ point suffisent. Dans notre cas en revanche, on veut pouvoir appliquer notre solveur à dessin ou une photo d'archive, dont on ne peut pas connaître les paramètres intrisèques (contrairement aux appareils récents qui encodent leurs paramètres intrinsèques dans les photos).
+*Remarque :* Dans la littérature, on peut lire qu'il ne faut que 3 points (problème P3P). Il s'agit du cas particulier où l'on connaît déjà les paramètres intrinsèques de la caméra. Dans ce cas en effet, on n'a que 6 paramètres à trouver (3 pour la position, 3 pour l'orientation), donc $\frac{6}{2} = 3$ point suffisent. 
+Dans notre cas en revanche, on veut pouvoir appliquer notre solveur à un dessin ou une photo d'archive, dont on ne peut pas connaître les paramètres intrinsèques (contrairement aux appareils récents qui encodent leurs paramètres intrinsèques dans les photos).
 
 ## Critère d'optimisation
 
