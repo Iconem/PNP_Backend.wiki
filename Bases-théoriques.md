@@ -21,7 +21,7 @@ Dans ce qui suit, on utilise les notations suivantes:
 - $R \in M_{3,3}$ représente la rotation de la caméra dans le repère-monde.
 - $t \in \mathbb{R}_3$ représente la position de la caméra dans le repère monde.
 - $f$ représente la distance focale de la caméra.
-- $h$ et $w$ représentent les dimensions de la photo en pixels.
+- $h$ et $w$ représentent les dimensions de la photo en pixels ($h$: hauteur ; $w$: largeur).
 - $P^{3D}_w=\begin{pmatrix}x^{3D}_w \\\\ y^{3D}_w \\\\ z^{3D}_w\end{pmatrix}$ désigne un point de l'espace, dans le repère monde (w=world)
 - $P^{3D}_c=\begin{pmatrix}x^{3D}_c \\\\  y^{3D}_c\\\\ z^{3D}_c\end{pmatrix}$ désigne le même point, dans le repère de la caméra.
 - $P^{proj}_c = \begin{pmatrix} x^{proj}_c\\\\ y^{proj}_c\\\\ z^{proj}_c\end{pmatrix}$ désigne la projection de $P^{3D}$ dans le plan de la caméra.
