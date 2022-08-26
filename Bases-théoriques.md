@@ -89,9 +89,9 @@ où $K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1\e
 
 
 # Problème PnP
-Le problème PnP consiste à estimer les paramètres intrinsèques (matrice $K$) et extrinsèques (position $t$ et rotation $R$) de la caméra, à partir de correspondances ($P^{3D}_w$ - $P^{proj}_c$).
+Le problème PnP consiste à estimer les paramètres intrinsèques (matrice $K$) et extrinsèques (position $t$ et rotation $R$) de la caméra, à partir de correspondances ( $P^{3D}_w$ - $P^{proj}_c$ ).
 
-## Nombre de points nécessaires
+## Paramètres à évaluer
 Dans notre cas, on cherche à déterminer **9 paramètres**  : 
 - la focale $f$ => 1 paramètre
 - le décentrage $(c_x, c_y)$ => 2 paramètres
@@ -99,22 +99,23 @@ Dans notre cas, on cherche à déterminer **9 paramètres**  :
 - la position de la caméra dans l'espace => 3 paramètres
 (les dimensions $w$ et $h$ de la photo sont connues)
 
-Nous avons donc un problème à 9 degrés de liberté. La donnée d'une correspondance diminue les degrés de liberté du problème de 2. **Il faut donc au minimum 5 points pour obtenir une estimation** (problème P5P).
 ___
-*Remarque 1 :* Dans la littérature, on peut trouver le problème P3P. Il s'agit du même problème mais dans le cas où les paramètres intrinsèques ( $f$, $c_x$, $c_y$ ) sont connus. Dans ce cas, on n'a plus que 6 degrés de liberté, donc 3 points suffisent.
-___
-*Remarque 2* : Dans la littérature, on parle le plus souvent de 11 paramètres, et donc de 6 points minimum. En effet, dans le cas général, la matrice intrinsèque de la caméra est de la forme :
+*Remarque 1* : Dans la littérature, on parle le plus souvent de 11 paramètres. En effet, dans le cas général, la matrice intrinsèque de la caméra est de la forme :
 
  $K = \begin{pmatrix}f_x & s & c_x \\\\ 0 & f_y & c_y \\\\ 0 & 0 & 1\end{pmatrix}$ au lieu de  $K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1 \end{pmatrix}$ dans notre cas.
-En effet, nous avons choisi de négliger les déformations des axes car elles sont difficiles à simuler. Ces déformations sont modélisées par le paramètre $s$ ("skew", ou "inclinaison") et par les deux "focales" $f_x$ et $f_y$ (tout se passe comme si l'axe $x$ était vu par un appareil de focale $f_x$ tandis que l'axe $y$ était vu par un appareil de focale $f_y$. Il s'agit d'une vue de l'esprit destinée essentiellement à gérer les photos rectangulaires, un appareil n'ayant bien sûr qu'une seule distance focale).
+Nous avons choisi de négliger les déformations des axes car elles sont difficiles à simuler. Ces déformations sont modélisées par le paramètre $s$ ("skew", ou "inclinaison") et par les deux "focales" $f_x$ et $f_y$ (tout se passe comme si l'axe $x$ était vu par un appareil de focale $f_x$ tandis que l'axe $y$ était vu par un appareil de focale $f_y$. Il s'agit d'une vue de l'esprit destinée essentiellement à gérer les photos rectangulaires, un appareil n'ayant bien sûr qu'une seule distance focale).
 ___
-*Remarque 3* : Pour des raisons de facilité d'implémentation, notre solveur retourne le paramètre $vFOV$ au lieu de la longueur focale $f$. Il s'agit de l'angle d'ouverture vertical de la caméra, qui se déduit de la focale par la relation suivante :
+*Remarque 3* : Pour des raisons de facilité d'implémentation, notre solveur calcule la longueur focale $f$ mais retourne l'angle d'ouverture verticale $vFOV$ au lieu de la longueur focale $f$. Ces deux paramètres sont liés par la relation suivante :
 
 $$tan(\frac{vFOV}{2}) = \frac{h}{2  f} \Leftrightarrow    vFOV = 2arctan(\frac{h}{2f})$$
 
 <p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/vFOV.jpg" height="300"/></p>
 <p align="center"><i>Ouverture vertical, vFOV</i></p>
 
+## Nombre de points nécessaires
+La donnée d'une correspondance ( $P^{3D}_w \leftrightarrow P^{2D}$ ) diminue de 2 les degrés de liberté du problème. Puisque nous avons 9 paramètres à évaluer, nous avons besoin d'un **minimum de $\left \lceil{\frac{9}{2}}\right \rceil = 5$ correspondances** (problème P5P). 
+
+*Remarque :* Dans la littérature, on peut lire qu'il ne faut que 3 points (problème P3P). Il s'agit du cas particulier où l'on connaît déjà les paramètres intrinsèques de la caméra. Dans ce cas en effet, on n'a que 6 paramètres à trouver (3 pour la position, 3 pour l'orientation), donc $\frac{6}{2} = 3$ point suffisent.
 
 ## Estimation de l'erreur
 
