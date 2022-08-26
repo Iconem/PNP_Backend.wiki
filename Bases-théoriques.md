@@ -115,7 +115,7 @@ ___
 
 $$tan(\frac{vFOV}{2}) = \frac{h}{2  f} \Leftrightarrow    vFOV = 2arctan(\frac{h}{2f})$$
 
-<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/vFOV.jpg" height="300"/></p>
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/theorie/vFOV.jpg" height="300"/></p>
 <p align="center"><i>Ouverture vertical, vFOV</i></p>
 
 ## Nombre de points nécessaires
