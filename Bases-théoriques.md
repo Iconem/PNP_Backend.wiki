@@ -4,7 +4,7 @@ Le problème ["Perspective-n-Points"](https://en.wikipedia.org/wiki/Perspective-
 
 Cette estimation se fait à partir de *`n` points* dont on connaît à la fois les coordonnées réelles (en 3 dimensions) et les coordonnées dans la photo (en 2 dimensions). L'estimation repose sur une modélisation du comportement des appareils photo appelée "pinhole-camera" (on emploiera plutôt le terme "caméra" dans ce document). Cette modélisation repose sur la *projection en perspective*, d'où le nom du problème.
 
-Dans ce document, on commence par présenter le modèle "pinhole-camera". Puis on présentera le problème PnP, basé sur cette modélisation. 
+Dans ce document, on commence par présenter le modèle "pinhole-camera". Puis on présentera le problème PnP, basé sur cette modélisation.
 
 # Modèle pinhole-camera
 
@@ -21,7 +21,7 @@ Dans ce qui suit, on utilise les notations suivantes:
 - $R \in M_{3,3}$ représente la rotation de la caméra dans le repère-monde.
 - $t \in \mathbb{R}_3$ représente la position de la caméra dans le repère monde.
 - $f$ représente la distance focale de la caméra.
-- $h$ et $w$ représentent les dimensions de la photo en pixels ($h$: hauteur ; $w$: largeur).
+- $h$ et $w$ représentent les dimensions de la photo en pixels ( $h$ : hauteur ; $w$ : largeur ).
 - $P^{3D}_w=\begin{pmatrix}x^{3D}_w \\\\ y^{3D}_w \\\\ z^{3D}_w\end{pmatrix}$ désigne un point de l'espace, dans le repère monde (w=world)
 - $P^{3D}_c=\begin{pmatrix}x^{3D}_c \\\\  y^{3D}_c\\\\ z^{3D}_c\end{pmatrix}$ désigne le même point, dans le repère de la caméra.
 - $P^{proj}_c = \begin{pmatrix} x^{proj}_c\\\\ y^{proj}_c\\\\ z^{proj}_c\end{pmatrix}$ désigne la projection de $P^{3D}$ dans le plan de la caméra.
@@ -48,7 +48,7 @@ $$P^{3D}_{c}=R^{-1} \times (P^{3D}_w - t)$$
 
 Maintenant que l'on connaît les coordonnées du point 3D dans le repère caméra, on exprime le projeté $P^{proj}_c$ en fonction de $P^{3D}_c$. 
 
-Par définition du plan de la caméra :
+Par définition du plan image de la caméra :
 $$z^{proj}_c = -f$$ 
 
 Pour $x^{proj}_c$ et $y^{proj}_c$, on applique le théorème de Thalès :
@@ -66,8 +66,12 @@ $$P^{proj}_c = \begin{pmatrix} -f \times \frac{x^{3D}_c}{z^{3D}_c} \\\\ -\frac{f
 Pour finir, on en déduit les coordonnées-image, $P^{2D}$ :
 
 $$
-P^{2D} = \begin{pmatrix} -x^{proj}_c \times w = f \times w \times \frac{x^{3D}_c}{z^{3D}_c} \\\\ -y^{proj}_c \times h = \frac{fw}{h} \times h \times \frac{y^{3D}_c}{z^{3D}_c}\end{pmatrix}
+P^{2D} = \begin{pmatrix} -x^{proj}_c \times w \\\\ -y^{proj}_c \times h \end{pmatrix} = \begin{pmatrix} f \times w \times \frac{x^{3D}_c}{z^{3D}_c} \\\\ \frac{fw}{h} \times h \times \frac{y^{3D}_c}{z^{3D}_c} \end{pmatrix}
 $$
+
+
+
+(le $-$ provient du fait que l'image est inversée par rapport au projeté).
 
 ## Prise en compte de la distorsion
 
@@ -85,7 +89,7 @@ où $K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1\e
 
 
 # Problème PnP
-Le problème PnP consiste à estimer les paramètres intrinsèques (matrice $K$) et extrinsèques (position $t$ et rotation $R$) de la caméra, à partir de correspondances $P^{3D}_w$ - $P^{proj}_c$.
+Le problème PnP consiste à estimer les paramètres intrinsèques (matrice $K$) et extrinsèques (position $t$ et rotation $R$) de la caméra, à partir de correspondances ($P^{3D}_w$ - $P^{proj}_c$).
 
 ## Nombre de points nécessaires
 Dans notre cas, on cherche à déterminer **9 paramètres**  : 
@@ -97,12 +101,16 @@ Dans notre cas, on cherche à déterminer **9 paramètres**  :
 
 Nous avons donc un problème à 9 degrés de liberté. La donnée d'une correspondance diminue les degrés de liberté du problème de 2. **Il faut donc au minimum 5 points pour obtenir une estimation** (problème P5P).
 ___
-*Remarque 1 :* Dans la littérature, on peut trouver le problème P3P. Il s'agit du même problème mais dans le cas où les paramètres intrinsèques ($f$, $c_x$, $c_y$) sont connus. Dans ce cas, on n'a plus que 6 degrés de liberté, donc 3 points suffisent.
+*Remarque 1 :* Dans la littérature, on peut trouver le problème P3P. Il s'agit du même problème mais dans le cas où les paramètres intrinsèques ( $f$, $c_x$, $c_y$ ) sont connus. Dans ce cas, on n'a plus que 6 degrés de liberté, donc 3 points suffisent.
 ___
 *Remarque 2* : Dans la littérature, on parle le plus souvent de 11 paramètres, et donc de 6 points minimum. En effet, dans le cas général, la matrice intrinsèque de la caméra est de la forme :
 
  $K = \begin{pmatrix}f_x & s & c_x \\\\ 0 & f_y & c_y \\\\ 0 & 0 & 1\end{pmatrix}$ au lieu de  $K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1 \end{pmatrix}$ dans notre cas.
 En effet, nous avons choisi de négliger les déformations des axes car elles sont difficiles à simuler. Ces déformations sont modélisées par le paramètre $s$ ("skew", ou "inclinaison") et par les deux "focales" $f_x$ et $f_y$ (tout se passe comme si l'axe $x$ était vu par un appareil de focale $f_x$ tandis que l'axe $y$ était vu par un appareil de focale $f_y$. Il s'agit d'une vue de l'esprit destinée essentiellement à gérer les photos rectangulaires, un appareil n'ayant bien sûr qu'une seule distance focale).
+___
+*Remarque 3* : Pour des raisons de facilité d'implémentation, notre solveur retourne le paramètre $vFOV$ au lieu de la longueur focale $f$. Il s'agit de l'angle d'ouverture vertical de la caméra, qui se déduit de la focale par la relation suivante :
+
+$$tan(\frac{vFOV}{2}) = \frac{h}{2  f} \Leftrightarrow    vFOV = 2arctan(\frac{h}{2f})$$
 
 ## Estimation de l'erreur
 
@@ -118,3 +126,5 @@ $$e_i = \frac{1}{2} \times \left( \frac{| x^{2D*} - x^{2D} |}{w} + \frac{| y^{2D
 
  Enfin, on donne une estimation de l'erreur globale :
  $$E = \frac{1}{n}\sum_{i=1}^n e_i$$
+
+
