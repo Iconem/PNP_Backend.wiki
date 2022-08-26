@@ -112,6 +112,10 @@ ___
 
 $$tan(\frac{vFOV}{2}) = \frac{h}{2  f} \Leftrightarrow    vFOV = 2arctan(\frac{h}{2f})$$
 
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/vFOV.jpg" height="300"/></p>
+<p align="center"><i>Ouverture vertical, vFOV</i></p>
+
+
 ## Estimation de l'erreur
 
 La résolution nous donne une estimation des matrices $K$ (paramètres intrinsèques), $R$ (orientation de la caméra dans l'espace) et $t$ (position de la caméra dans l'espace). On note $K^{\*}$, $R^{\*}$ et $t^{\*}$ ces estimations.
