@@ -89,7 +89,11 @@ où $K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1\e
 
 
 # Problème PnP
-Le problème PnP consiste à estimer les paramètres intrinsèques (matrice $K$) et extrinsèques (position $t$ et rotation $R$) de la caméra, à partir de correspondances ( $P^{3D}_w$ - $P^{proj}_c$ ).
+Le problème PnP consiste à estimer les paramètres intrinsèques (matrice $K$) et extrinsèques (position $t$ et rotation $R$) de la caméra, à partir de $n$ correspondances ( $P^{3D}_i \leftrightarrow P^{proj}_i$ ), telles que : 
+
+$$
+\forall i, P^{proj}_i = K \times [I_3 | 0] \times [R | t] \times P^{3D}_i
+$$
 
 ## Paramètres à évaluer
 Dans notre cas, on cherche à déterminer **9 paramètres**  : 
@@ -105,7 +109,7 @@ ___
  $K = \begin{pmatrix}f_x & s & c_x \\\\ 0 & f_y & c_y \\\\ 0 & 0 & 1\end{pmatrix}$ au lieu de  $K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1 \end{pmatrix}$ dans notre cas.
 Nous avons choisi de négliger les déformations des axes car elles sont difficiles à simuler. Ces déformations sont modélisées par le paramètre $s$ ("skew", ou "inclinaison") et par les deux "focales" $f_x$ et $f_y$ (tout se passe comme si l'axe $x$ était vu par un appareil de focale $f_x$ tandis que l'axe $y$ était vu par un appareil de focale $f_y$. Il s'agit d'une vue de l'esprit destinée essentiellement à gérer les photos rectangulaires, un appareil n'ayant bien sûr qu'une seule distance focale).
 ___
-*Remarque 3* : Pour des raisons de facilité d'implémentation, notre solveur calcule la longueur focale $f$ mais retourne l'angle d'ouverture verticale $vFOV$ au lieu de la longueur focale $f$. Ces deux paramètres sont liés par la relation suivante :
+*Remarque 2* : Pour des raisons de facilité d'implémentation, notre solveur calcule la longueur focale $f$ mais retourne l'angle d'ouverture verticale $vFOV$ au lieu de la longueur focale $f$. Ces deux paramètres sont liés par la relation suivante :
 
 $$tan(\frac{vFOV}{2}) = \frac{h}{2  f} \Leftrightarrow    vFOV = 2arctan(\frac{h}{2f})$$
 
@@ -117,12 +121,21 @@ La donnée d'une correspondance ( $P^{3D}_w \leftrightarrow P^{2D}$ ) diminue de
 
 *Remarque :* Dans la littérature, on peut lire qu'il ne faut que 3 points (problème P3P). Il s'agit du cas particulier où l'on connaît déjà les paramètres intrinsèques de la caméra. Dans ce cas en effet, on n'a que 6 paramètres à trouver (3 pour la position, 3 pour l'orientation), donc $\frac{6}{2} = 3$ point suffisent.
 
-## Estimation de l'erreur
+## Critère d'optimisation
 
-La résolution nous donne une estimation des matrices $K$ (paramètres intrinsèques), $R$ (orientation de la caméra dans l'espace) et $t$ (position de la caméra dans l'espace). On note $K^{\*}$, $R^{\*}$ et $t^{\*}$ ces estimations.
+Comme on l'a vu, le problème PnP consiste à évaluer les matrices $K$, $R$ et $t$ à partir de $n$ correspondances $P^{3D}_i \leftrightarrow P^{proj}_i$ telles que : 
+
+$$
+\forall i, P^{proj}_i = K \times [I_3 | 0] \times [R | t] \times P^{3D}_i
+$$
+
+On cherche une solution approchée de ce problème, il s'agit donc de minimiser un certain critère d'erreur. Comme critère d'erreur, on choisit l'erreur de reprojection, que l'on explicite ici.
+
+Supposons que l'on ait une estimation des matrices $K$ (paramètres intrinsèques), $R$ (orientation de la caméra dans l'espace) et $t$ (position de la caméra dans l'espace). On note $K^{\*}$, $R^{\*}$ et $t^{\*}$ ces estimations.
 
 Pour estimer l'erreur, on re-projette les points 3D initiaux dans le plan de la caméra :
 $$P^{proj*}_c = K^* \times [I_3 | 0] \times [R^{\*}| t^{\*}] \times P^{3D}_w$$
+
  On obtient ainsi des points correspondant sur la photo  :
 $$P^{2D*} = \begin{pmatrix} P^{proj*}_c.x \times w \\\\ P^{proj*}.y \times h \end{pmatrix}$$
 
@@ -131,5 +144,9 @@ $$e_i = \frac{1}{2} \times \left( \frac{| x^{2D*} - x^{2D} |}{w} + \frac{| y^{2D
 
  Enfin, on donne une estimation de l'erreur globale :
  $$E = \frac{1}{n}\sum_{i=1}^n e_i$$
+
+## Implémentation du solveur
+
+Notre solveur est basé sur les méthodes *calibrateCamera* et *solvePnP* de la librairie [opencv](https://docs.opencv.org/3.1.0/d9/d0c/group__calib3d.html#ga3207604e4b1a1758aa66acb6ed5aa65d) (version 3.1).
 
 
