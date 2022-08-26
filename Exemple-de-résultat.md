@@ -1,6 +1,6 @@
 # Objectif
 
-Notre objectif dans cet exemple était de retrouver le lieu de prise de vue et les paramètres de caméra associés à une photo de 1930, représentant un des bouddhas de Bamiyan. Nous disposions pour cela d'un modèle 3D récent (2016) de la falaise et des bouddhas de Bamiyan.
+Notre objectif dans cet exemple était de retrouver le lieu de prise de vue et les paramètres de caméra associés à une photo représentant un des bouddhas de Bamiyan, datant de 1930. Nous disposions pour cela d'un modèle 3D récent (2016) de la falaise et des bouddhas de Bamiyan.
 
 # Pré-requis
 
@@ -101,6 +101,9 @@ La requête a été envoyée au solveur via l'application [Postman](https://www.
 - l'adresse de la requête (localhost:3000/solve)
 - le format de la requête ("raw" et "JSON")
 - le contenu de la requête (cf plus haut)
+
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/exemple/postman.png"/></p>
+<p align="center"><i>Configuration de Postman.</i></p>
 
 ## Résultat
 
