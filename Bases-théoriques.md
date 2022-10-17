@@ -1,4 +1,4 @@
-# Introduction
+# Introduction 
 
 Le problème ["Perspective-n-Points"](https://en.wikipedia.org/wiki/Perspective-n-Point) (PnP) consiste, à partir d'une photo, à estimer les caractéristiques et la position de l'appareil de prise de vue. 
 
@@ -22,10 +22,12 @@ Dans ce qui suit, on utilise les notations suivantes:
 - $t \in \mathbb{R}_3$ représente la position de la caméra dans le repère monde.
 - $f$ représente la distance focale de la caméra.
 - $h$ et $w$ représentent les dimensions de la photo en pixels ( $h$ : hauteur ; $w$ : largeur ).
-- $P^{3D}_w=\begin{pmatrix}x^{3D}_w \\\\ y^{3D}_w \\\\ z^{3D}_w\end{pmatrix}$ désigne un point de l'espace, dans le repère monde (w=world)
-- $P^{3D}_c=\begin{pmatrix}x^{3D}_c \\\\  y^{3D}_c\\\\ z^{3D}_c\end{pmatrix}$ désigne le même point, dans le repère de la caméra.
-- $P^{proj}_c = \begin{pmatrix} x^{proj}_c\\\\ y^{proj}_c\\\\ z^{proj}_c\end{pmatrix}$ désigne la projection de $P^{3D}$ dans le plan de la caméra.
-- $P^{2D} = \begin{pmatrix}x^{2D} \\\\ y^{2D}\end{pmatrix}$ désigne les coordonnées du points correspondant sur l'image, en pixels.
+
+- <img src="https://latex.codecogs.com/gif.latex?P^{3D}_w=\begin{pmatrix}x^{3D}_w \\\\ y^{3D}_w \\\\ z^{3D}_w\end{pmatrix}\text { designe un point de l'espace dans le repère-monde (w=world) } "/>
+- <img src="https://latex.codecogs.com/gif.latex?P^{3D}_c=\begin{pmatrix}x^{3D}_c \\\\  y^{3D}_c\\\\ z^{3D}_c\end{pmatrix}\text { designe le meme point, dans le repere de la camera } "/>
+- <img src="https://latex.codecogs.com/gif.latex?P^{proj}_c = \begin{pmatrix} x^{proj}_c\\\\ y^{proj}_c\\\\ z^{proj}_c\end{pmatrix}\text { designe la projection de } P^{3D} \text { dans le plan de la camera } "/>
+- <img src="https://latex.codecogs.com/gif.latex?P^{2D} = \begin{pmatrix}x^{2D} \\\\ y^{2D}\end{pmatrix}\text { designe les coordonnees du points correspondant sur l'image, en pixels } "/>.
+
 
 
 <p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/theorie/projection_perspective.jpg" height="600"/></p>
