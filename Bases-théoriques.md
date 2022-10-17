@@ -10,7 +10,7 @@ Dans ce document, on commence par présenter le modèle "pinhole-camera". Puis o
 
 Dans ce modèle, on identifie l'ouverture de la caméra à un point unique ("pinhole") et on étudie comment se forme l'image dans le plan focal de la caméra grâce aux lois de l'optique géométrique. Il est à noter que l'image est "inversée" par rapport à l'objet réel.
 
-<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/theorie/pinhole_camera.png" width="400"/></p>
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/theorie/pinhole_camera.png" width="400"/></p>
 <p align="center"><i>Schéma d'une caméra "pinhole"</i></p>
 
 Dans la suite, ce qui nous intéresse est la manière de passer des coordonnées 3D aux coordonnées 2D, à partir des caractéristiques de l'appareil. Ces équations sont à la base de la résolution du problème PnP.
@@ -28,13 +28,13 @@ Dans ce qui suit, on utilise les notations suivantes:
 - $P^{2D} = \begin{pmatrix}x^{2D} \\\\ y^{2D}\end{pmatrix}$ désigne les coordonnées du points correspondant sur l'image, en pixels.
 
 
-<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/theorie/projection_perspective.jpg" height="600"/></p>
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/theorie/projection_perspective.jpg" height="600"/></p>
 <p align="center"><i>Projection d'un point dans le plan image de la caméra</i></p>
 
 
 On pose également que l'image correspond au domaine $y_c \in [-\frac{1}{2}, \frac{1}{2}], x_c \in [-\frac{1}{2}, \frac{1}{2}]$ du plan de la caméra, $z_c = -f$, comme sur le schéma ci-dessous :
 
-<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/theorie/plan_image_normalise.jpg" height="300"/></p>
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/theorie/plan_image_normalise.jpg" height="300"/></p>
 <p align="center"><i>Plan image normalisé</i></p>
 
 
@@ -55,7 +55,7 @@ Pour $x^{proj}_c$ et $y^{proj}_c$, on applique le théorème de Thalès :
 
 $$\begin{matrix}x^{proj}_c = -f\frac{x^{3D}_c}{z^{3D}_c} \\\\ y^{proj}_c = -f\frac{y^{3D}_c}{z^{3D}_c} \end{matrix}$$
 
-<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/theorie/projection_perspective_coupe.jpg" height="400"/></p>
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/theorie/projection_perspective_coupe.jpg" height="400"/></p>
 <p align="center"><i>Projection d'un point dans le plan image - vue en coupe</i></p>
 
 
@@ -115,7 +115,7 @@ ___
 
 $$tan(\frac{vFOV}{2}) = \frac{h}{2  f} \Leftrightarrow    vFOV = 2arctan(\frac{h}{2f})$$
 
-<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/theorie/vFOV.jpg" height="300"/></p>
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/theorie/vFOV.jpg" height="300"/></p>
 <p align="center"><i>Ouverture vertical, vFOV</i></p>
 
 ## Nombre de points nécessaires
