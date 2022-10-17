@@ -78,8 +78,13 @@ $$
 ## Prise en compte de la distorsion
 
 Nous avons adopté un modèle simplifié dans lequel la distorsion est dûe uniquement à un décalage du centre optique de la caméra. Autrement dit, le centre optique de la caméra a pour coordonnées $(c_x, c_y) \neq (0,0)$, ce qui a pour conséquence de décaler les points de la photo :
+
+
 $$P^{proj}_c = \begin{pmatrix}-f \times \frac{x^{3D}_c}{z^{3D}_c} - c_x \\\\ -\frac{fw}{h} \times \frac{y^{3D}_c}{z^{3D}_c} -c_y \end{pmatrix}$$
+
 puis :
+
+
 $$P^{2D} = \begin{pmatrix} fw \times \frac{x^{3D}_c}{z^{3D}_c} + c_xw \\\\ \frac{fw}{h} \times h \times \frac{y^{3D}_c}{z^{3D}_c} + c_yh \end{pmatrix}$$
 
 ## Généralisation : Equation de projection 
@@ -87,7 +92,8 @@ En généralisant le raisonnement précédent, on peut résumer le lien entre un
 
 $$P^{proj}_c =  K \times [I_3 | 0] \times [R | t] \times P^{3D}_w$$
 
-où $K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1\end{pmatrix}$ est appelée *matrice intrinsèque* de la caméra.
+
+<img src="https://latex.codecogs.com/gif.latex?\text { ou } K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1\end{pmatrix} \text { est appelee matrice intrinseque de la camera } " /> 
 
 
 # Problème PnP
@@ -95,9 +101,11 @@ où $K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1\e
 ## Position du problème
 Le problème PnP consiste à estimer les paramètres intrinsèques (matrice $K$) et extrinsèques (position $t$ et rotation $R$) de la caméra, à partir de $n$ correspondances ( $P^{3D}_i \leftrightarrow P^{proj}_i$ ), telles que : 
 
+
 $$
 \forall i, P^{proj}_i = K \times [I_3 | 0] \times [R | t] \times P^{3D}_i
 $$
+
 
 ## Paramètres à évaluer
 Dans notre cas, on cherche à déterminer **9 paramètres**  : 
@@ -110,7 +118,9 @@ Dans notre cas, on cherche à déterminer **9 paramètres**  :
 ___
 *Remarque 1* : Dans la littérature, on parle le plus souvent de 11 paramètres. En effet, dans le cas général, la matrice intrinsèque de la caméra est de la forme :
 
- $K = \begin{pmatrix}f_x & s & c_x \\\\ 0 & f_y & c_y \\\\ 0 & 0 & 1\end{pmatrix}$ au lieu de  $K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1 \end{pmatrix}$ dans notre cas.
+<img src="https://latex.codecogs.com/gif.latex?K = \begin{pmatrix}f_x & s & c_x \\\\ 0 & f_y & c_y \\\\ 0 & 0 & 1\end{pmatrix}\text { au lieu de } K = \begin{pmatrix}f & 0 & c_x \\\\ 0 & \frac{fw}{h} & c_y \\\\ 0 & 0 & 1 \end{pmatrix} \text{ 
+dans notre cas. } " /> 
+
 Nous avons choisi de négliger les déformations des axes car elles sont difficiles à simuler. Ces déformations sont modélisées par le paramètre $s$ ("skew", ou "inclinaison") et par les deux "focales" $f_x$ et $f_y$ (tout se passe comme si l'axe $x$ était vu par un appareil de focale $f_x$ tandis que l'axe $y$ était vu par un appareil de focale $f_y$. Il s'agit d'une vue de l'esprit destinée essentiellement à gérer les photos rectangulaires, un appareil n'ayant bien sûr qu'une seule distance focale).
 ___
 *Remarque 2* : Pour des raisons de facilité d'implémentation, notre solveur calcule la longueur focale $f$ mais retourne l'angle d'ouverture verticale $vFOV$ au lieu de la longueur focale $f$. Ces deux paramètres sont liés par la relation suivante :
@@ -139,16 +149,20 @@ On cherche une solution approchée de ce problème, il s'agit donc de minimiser 
 Supposons que l'on ait une estimation des matrices $K$ (paramètres intrinsèques), $R$ (orientation de la caméra dans l'espace) et $t$ (position de la caméra dans l'espace). On note $K^{\*}$, $R^{\*}$ et $t^{\*}$ ces estimations.
 
 Pour estimer l'erreur, on re-projette les points 3D initiaux dans le plan de la caméra :
+
 $$P^{proj*}_c = K^* \times [I_3 | 0] \times [R^{\*}| t^{\*}] \times P^{3D}_w$$
 
- On obtient ainsi des points correspondant sur la photo  :
+On obtient ainsi des points correspondant sur la photo  :
+
 $$P^{2D*} = \begin{pmatrix} P^{proj*}_c.x \times w \\\\ P^{proj*}.y \times h \end{pmatrix}$$
 
 Puis, on compare avec les points 2D initiaux. On calcule ainsi une erreur par point  :
+
 $$e_i = \frac{1}{2} \times \left( \frac{| x^{2D*} - x^{2D} |}{w} + \frac{| y^{2D*} - y^{2D} |}{h} \right)$$
 
- Enfin, on donne une estimation de l'erreur globale :
- $$E = \frac{1}{n}\sum_{i=1}^n e_i$$
+Enfin, on donne une estimation de l'erreur globale :
+
+$$E = \frac{1}{n}\sum_{i=1}^n e_i$$
 
 ## Implémentation du solveur
 
