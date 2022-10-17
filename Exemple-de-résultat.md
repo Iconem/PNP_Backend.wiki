@@ -7,7 +7,7 @@ Notre objectif dans cet exemple était de retrouver le lieu de prise de vue et l
 ## Définition des correspondances
 Nous avons commencé par définir des points sur la photo, puis nous leur avons associé des points sur le modèle 3D :
 
-<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/exemple/correspondances_2D_3D.png"/></p>
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/exemple/correspondances_2D_3D.png"/></p>
 <p align="center"><i>Correspondances entre des points 3D (à gauche) et des points 2D (à droite). Une couleur = une correspondance.</i></p>
 
 
@@ -102,7 +102,7 @@ La requête a été envoyée au solveur via l'application [Postman](https://www.
 - le format de la requête ("raw" et "JSON")
 - le contenu de la requête (cf plus haut)
 
-<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/exemple/postman.png"/></p>
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/exemple/postman.png"/></p>
 <p align="center"><i>Configuration de Postman.</i></p>
 
 ## Résultat
@@ -174,17 +174,17 @@ Le solveur nous a renvoyé, via Postman, la réponse suivante :
 
 Dans notre modèle 3D, nous avons ensuite simulé la caméra avec les paramètres et le positionnement évalué par le solveur. On constate que la photo se superpose quasi-parfaitement sur le modèle 3D : l'estimation semble bonne.
 
-<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/exemple/recalage.png"/></p>
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/exemple/recalage.png"/></p>
 <p align="center"><i>Evaluation des paramètres de caméra et superposition 2D-3D</i></p>
 
 ## Erreurs de reprojection
 
 Nous avons ensuite affiché les reprojections des points 3D, afin de les comparer aux points 2D initiaux (cf [critère d'optimisation](https://github.com/Iconem/PNP_Backend/wiki/Bases-th%C3%A9oriques#crit%C3%A8re-doptimisation)). On a ainsi pu constater que l'erreur de reprojection est très faible pour tous les points :
 
-<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/exemple/reprojections.png"/></p>
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/exemple/reprojections.png"/></p>
 <p align="center"><i>Erreurs de reprojection (le point initial est affiché en gros, le point reprojeté est affiché en petit)</i></p>
 
-<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/exemple/reprojections_zoom.png"/></p>
+<p align="center"><img src="https://github.com/Iconem/PNP_Backend/blob/main/docs/images/exemple/reprojections_zoom.png"/></p>
 <p align="center"><i>Zoom sur des erreurs de reprojection (le point initial est affiché en gros, le point reprojeté est affiché en petit)</i></p>
 
 *Remarque :* On constate que plus les points sont éloignés du centre de l'image, plus les erreurs de reprojection sont importantes. Cela est dû au fait que nous n'avons pas modélisé de distorsion autre que le décalage du centre de la caméra (cf [discussion sur la distorsion](https://github.com/Iconem/PNP_Backend/wiki/Bases-th%C3%A9oriques#param%C3%A8tres-%C3%A0-%C3%A9valuer))
